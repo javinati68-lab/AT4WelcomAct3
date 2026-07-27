@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class: AT4 Starter Unit Activity 3</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        darkbg: '#0f172a',
+                        darkcard: '#1e293b',
+                        primary: '#3b82f6',
+                        secondary: '#8b5cf6',
+                        accent: '#10b981',
+                        danger: '#ef4444'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .glass-panel { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .input-box { background: #334155; border: 2px solid #475569; color: white; padding: 0.25rem 0.5rem; border-radius: 0.375rem; outline: none; transition: all 0.2s; width: 220px; }
+        .input-box:focus { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5); }
+        .input-correct { border-color: #10b981 !important; background-color: rgba(16, 185, 129, 0.2) !important; color: #34d399; }
+        .input-incorrect { border-color: #ef4444 !important; background-color: rgba(239, 68, 68, 0.2) !important; color: #f87171; }
+        
+        /* Ensures Calendar Icon is white in dark mode */
+        input[type="date"] { color-scheme: dark; }
+        
+        .sortable-ghost { opacity: 0.4; background-color: #3b82f6; }
+        .drag-item { cursor: grab; user-select: none; }
+        .drag-item:active { cursor: grabbing; }
+        
+        /* Timer Animation */
+        @keyframes pulse-red { 0% { color: #f8fafc; } 50% { color: #ef4444; transform: scale(1.1); } 100% { color: #f8fafc; } }
+        .timer-warning { animation: pulse-red 1s infinite; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-50 glass-panel shadow-lg border-b border-gray-700 p-4">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <h1 class="text-xl sm:text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500 text-center sm:text-left">
+                <i class="fas fa-graduation-cap mr-2"></i>Mr. Rocha’s English Class: AT4 Starter Unit Activity 3
+            </h1>
+            <div id="student-info-display" class="hidden text-sm text-gray-300 font-medium"></div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="max-w-6xl mx-auto mt-4 h-2 bg-gray-700 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+        </div>
+    </header>
+
+    <main class="flex-grow w-full max-w-6xl mx-auto p-4 sm:p-6 lg:p-8">
+        
+        <section id="section-0" class="activity-section animate-fade-in">
+            <div class="bg-darkcard rounded-xl p-8 shadow-2xl border border-gray-700 mb-8 max-w-2xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-6">Welcome to the Worksheet!</h2>
+                
+                <div class="mb-6">
+                    <img src="image1.png" alt="Activity Introductory Image" 
+                         onerror="this.src='https://placehold.co/800x400/1e293b/94a3b8?text=Welcome+to+English+Class'" 
+                         class="w-full max-h-64 object-cover rounded-lg shadow-inner mx-auto">
+                    <p class="text-xs text-gray-400 mt-2">image1 (Fallback shown if missing)</p>
+                </div>
+
+                <div class="space-y-6 text-left">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-300 mb-2">Student Name:</label>
+                        <input type="text" id="student-name" class="w-full bg-gray-800 border border-gray-600 rounded-lg p-3 text-white focus:ring-2 focus:ring-primary focus:outline-none" placeholder="Enter your full name">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-300 mb-2">Date:</label>
+                        <input type="date" id="student-date" class="w-full bg-gray-800 border border-gray-600 rounded-lg p-3 text-white focus:ring-2 focus:ring-primary focus:outline-none">
+                    </div>
+                </div>
+                <button onclick="startWorksheet()" class="mt-8 px-8 py-3 bg-gradient-to-r from-primary to-secondary hover:from-blue-600 hover:to-purple-600 rounded-full font-bold text-lg shadow-lg hover:shadow-blue-500/30 transition-all transform hover:-translate-y-1">
+                    Start Activities <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+        <section id="section-1" class="activity-section hidden">
+            <div class="bg-darkcard rounded-xl p-6 sm:p-8 shadow-xl border border-gray-700">
+                <div class="flex justify-between items-center border-b border-gray-700 pb-4 mb-6">
+                    <h2 class="text-2xl font-bold text-primary">Activity 1: Future Continuous</h2>
+                    <span class="bg-blue-900/50 text-blue-300 px-3 py-1 rounded-full text-sm font-semibold border border-blue-700">Score: <span id="score-act1">0</span> / 12</span>
+                </div>
+                <div class="mb-6 text-gray-300 bg-gray-800/50 p-4 rounded-lg border border-gray-700">
+                    <p class="font-bold text-white mb-2">Instructions:</p>
+                    <p>Complete the sentences with the future continuous form of the verbs in the list.</p>
+                    <div class="flex flex-wrap gap-2 mt-3 font-mono text-sm text-blue-300">
+                        <span class="bg-gray-800 px-2 py-1 rounded">share</span> <span class="bg-gray-800 px-2 py-1 rounded">prepare</span> <span class="bg-gray-800 px-2 py-1 rounded">commute</span> <span class="bg-gray-800 px-2 py-1 rounded">major</span> <span class="bg-gray-800 px-2 py-1 rounded">play</span> <span class="bg-gray-800 px-2 py-1 rounded">take</span> <span class="bg-gray-800 px-2 py-1 rounded">live</span> <span class="bg-gray-800 px-2 py-1 rounded">attend</span> <span class="bg-gray-800 px-2 py-1 rounded">sleep</span> <span class="bg-gray-800 px-2 py-1 rounded">study</span> <span class="bg-gray-800 px-2 py-1 rounded">worry</span> <span class="bg-gray-800 px-2 py-1 rounded">read</span>
+                    </div>
+                </div>
+
+                <div class="space-y-5 text-lg" id="act1-container">
+                    <p class="font-semibold text-emerald-400 mb-4">Next fall, when William goes to college...</p>
+                    <!-- Sentences generated via JS for compactness, but structure hardcoded for precision -->
+                    <div class="flex items-baseline flex-wrap gap-2">1. He will <input type="text" class="input-box text-center" data-ans="be attending"> a large university in the city.</div>
+                    <div class="flex items-baseline flex-wrap gap-2">2. Will he <input type="text" class="input-box text-center" data-ans="be living"> in a student dormitory on campus?</div>
+                    <div class="flex items-baseline flex-wrap gap-2">3. He won't <input type="text" class="input-box text-center" data-ans="be commuting"> to classes from his parents' house anymore.</div>
+                    <div class="flex items-baseline flex-wrap gap-2">4. He'll <input type="text" class="input-box text-center" data-ans="be taking"> several introductory courses during his first semester.</div>
+                    <div class="flex items-baseline flex-wrap gap-2">5. He thinks he will <input type="text" class="input-box text-center" data-ans="be majoring"> in engineering or computer science.</div>
+                    <div class="flex items-baseline flex-wrap gap-2">6. He probably won't <input type="text" class="input-box text-center" data-ans="be sleeping"> very much during midterm exam weeks!</div>
+                    <div class="flex items-baseline flex-wrap gap-2">7. Will his parents <input type="text" class="input-box text-center" data-ans="be worrying"> about him eating properly?</div>
+                    <div class="flex items-baseline flex-wrap gap-2">8. To save some money, he'll <input type="text" class="input-box text-center" data-ans="be sharing"> an apartment with a classmate.</div>
+                    <div class="flex items-baseline flex-wrap gap-2">9. He and his new friends won't <input type="text" class="input-box text-center" data-ans="be playing"> video games every weekend if they have a lot of homework.</div>
+                    <div class="flex items-baseline flex-wrap gap-2">10. What kind of thick textbooks will he <input type="text" class="input-box text-center" data-ans="be reading"> for his history classes?</div>
+                    <div class="flex items-baseline flex-wrap gap-2">11. He hopes he'll <input type="text" class="input-box text-center" data-ans="be studying"> in the modern campus library most afternoons.</div>
+                    <div class="flex items-baseline flex-wrap gap-2">12. By this time next year, he'll <input type="text" class="input-box text-center" data-ans="be preparing"> for his sophomore year.</div>
+                </div>
+
+                <div class="mt-8 flex gap-4 border-t border-gray-700 pt-6">
+                    <button id="check-act1" onclick="checkActivity1()" class="px-6 py-2 bg-accent hover:bg-emerald-600 rounded text-white font-bold transition-colors">Check Answers</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-2" class="activity-section hidden">
+            <div class="bg-darkcard rounded-xl p-6 sm:p-8 shadow-xl border border-gray-700">
+                <div class="flex justify-between items-center border-b border-gray-700 pb-4 mb-6">
+                    <h2 class="text-2xl font-bold text-primary">Activity 2: Future Perfect</h2>
+                    <span class="bg-blue-900/50 text-blue-300 px-3 py-1 rounded-full text-sm font-semibold border border-blue-700">Score: <span id="score-act2">0</span> / 12</span>
+                </div>
+                <div class="mb-6 text-gray-300 bg-gray-800/50 p-4 rounded-lg border border-gray-700">
+                    <p class="font-bold text-white mb-2">Instructions:</p>
+                    <p>Complete the text with the future perfect form of the verbs in parentheses.</p>
+                </div>
+
+                <div class="text-lg leading-loose space-y-4" id="act2-container">
+                    <p>William has big plans for his college education. By the end of this summer, he ¹ <input type="text" class="input-box" data-ans="will have chosen"> (choose) the university he wants to attend. His parents are proud, but they are a bit nervous. ² <input type="text" class="input-box" data-ans="will he have adapted"> (he / adapt) to living away from home by his first midterms?</p>
+                    
+                    <p>Fortunately, William is very organized. By the time classes begin in September, he ³ <input type="text" class="input-box" data-ans="will have bought"> (buy) all his textbooks, and he ⁴ <input type="text" class="input-box" data-ans="will have set"> (set) up his new dorm room.</p>
+                    
+                    <p>Of course, college won't be entirely easy. By the end of his freshman year, he ⁵ <input type="text" class="input-box" data-ans="won't have mastered|will not have mastered"> (not / master) all his difficult subjects yet, but he ⁶ <input type="text" class="input-box" data-ans="will have made"> (make) plenty of new friends.</p>
+                    
+                    <p>What about his finances? ⁷ <input type="text" class="input-box" data-ans="will he have spent"> (he / spend) all his savings by the second semester? He certainly hopes not! By the time he graduates in four years, William ⁸ <input type="text" class="input-box" data-ans="will have earned"> (earn) a degree in Engineering. He is determined, so he ⁹ <input type="text" class="input-box" data-ans="won't have wasted|will not have wasted"> (not / waste) his time partying every night. In fact, by graduation day, he ¹⁰ <input type="text" class="input-box" data-ans="will have completed"> (complete) two major internships.</p>
+                    
+                    <p>¹¹ <input type="text" class="input-box" data-ans="will he have found"> (he / find) a job immediately after he gets his diploma? Only time will tell, but by his 25th birthday, he ¹² <input type="text" class="input-box" data-ans="will have started"> (start) a successful career.</p>
+                </div>
+
+                <div class="mt-8 flex gap-4 border-t border-gray-700 pt-6">
+                    <button id="check-act2" onclick="checkActivity2()" class="px-6 py-2 bg-accent hover:bg-emerald-600 rounded text-white font-bold transition-colors">Check Answers</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-3" class="activity-section hidden">
+            <div class="bg-darkcard rounded-xl p-6 sm:p-8 shadow-xl border border-gray-700">
+                <div class="flex justify-between items-center border-b border-gray-700 pb-4 mb-6">
+                    <h2 class="text-2xl font-bold text-primary">Activity 3: Emphatic Statements: The Future</h2>
+                    <span class="bg-blue-900/50 text-blue-300 px-3 py-1 rounded-full text-sm font-semibold border border-blue-700">Score: <span id="score-act3">0</span> / 12</span>
+                </div>
+                <div class="mb-6 text-gray-300 bg-gray-800/50 p-4 rounded-lg border border-gray-700">
+                    <p class="font-bold text-white mb-2">Instructions:</p>
+                    <p>Complete the sentences by adding <strong class="text-secondary">so</strong> or <strong class="text-secondary">such</strong> (and <strong class="text-secondary">a</strong> or <strong class="text-secondary">an</strong> where necessary) to the words in parentheses.</p>
+                    <p class="mt-2 text-sm text-gray-400">Example: 0. Artificial intelligence will be <span class="bg-gray-700 px-2 py-1 rounded text-white">such a disruptive force</span> (disruptive force) in the future.</p>
+                </div>
+
+                <div class="space-y-5 text-lg" id="act3-container">
+                    <div class="flex flex-wrap items-baseline gap-2">1. Space travel will become <input type="text" class="input-box" data-ans="so common"> (common) by the year 2050.</div>
+                    <div class="flex flex-wrap items-baseline gap-2">2. We will see <input type="text" class="input-box" data-ans="such amazing technological advancements"> (amazing technological advancements) in the next decade.</div>
+                    <div class="flex flex-wrap items-baseline gap-2">3. Will virtual reality be <input type="text" class="input-box" data-ans="so immersive"> (immersive) that we forget the real world?</div>
+                    <div class="flex flex-wrap items-baseline gap-2">4. Climate change won't be <input type="text" class="input-box" data-ans="such a minor problem"> (minor problem) for coastal cities.</div>
+                    <div class="flex flex-wrap items-baseline gap-2">5. The transition to renewable energy is going to be <input type="text" class="input-box" data-ans="so rapid"> (rapid).</div>
+                    <div class="flex flex-wrap items-baseline gap-2">6. Are we going to face <input type="text" class="input-box" data-ans="such a severe energy crisis"> (severe energy crisis) in twenty years?</div>
+                    <div class="flex flex-wrap items-baseline gap-2">7. Finding a new job won't be <input type="text" class="input-box" data-ans="so easy"> (easy) if robots take over manual labor.</div>
+                    <div class="flex flex-wrap items-baseline gap-2">8. Will future generations have <input type="text" class="input-box" data-ans="such complex problems"> (complex problems) to solve?</div>
+                    <div class="flex flex-wrap items-baseline gap-2">9. The world will not seem <input type="text" class="input-box" data-ans="so large"> (large) when we have ultra-fast transportation.</div>
+                    <div class="flex flex-wrap items-baseline gap-2">10. People won't experience <input type="text" class="input-box" data-ans="such long commutes"> (long commutes) once smart cities are fully developed.</div>
+                    <div class="flex flex-wrap items-baseline gap-2">11. Is the future of our planet going to be <input type="text" class="input-box" data-ans="so unpredictable"> (unpredictable)?</div>
+                    <div class="flex flex-wrap items-baseline gap-2">12. Exploring the colonization of Mars is <input type="text" class="input-box" data-ans="such an exciting prospect"> (exciting prospect).</div>
+                </div>
+
+                <div class="mt-8 flex gap-4 border-t border-gray-700 pt-6">
+                    <button id="check-act3" onclick="checkActivity3()" class="px-6 py-2 bg-accent hover:bg-emerald-600 rounded text-white font-bold transition-colors">Check Answers</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-4" class="activity-section hidden">
+            <div class="bg-darkcard rounded-xl p-6 sm:p-8 shadow-xl border border-gray-700">
+                <div class="flex justify-between items-center border-b border-gray-700 pb-4 mb-6">
+                    <h2 class="text-2xl font-bold text-primary">Activity 4: Gradable vs. Extreme Adjectives</h2>
+                    <span class="bg-blue-900/50 text-blue-300 px-3 py-1 rounded-full text-sm font-semibold border border-blue-700">Score: <span id="score-act4">0</span> / 28</span>
+                </div>
+                
+                <div class="mb-6 text-gray-300 bg-gray-800/50 p-6 rounded-lg border border-gray-700">
+                    <h3 class="text-xl font-bold text-white mb-3">Explanation</h3>
+                    <p class="mb-3">Adjectives describe nouns, but they have different intensities.</p>
+                    <ul class="list-disc pl-5 mb-4 space-y-2">
+                        <li><strong class="text-blue-400">Gradable Adjectives:</strong> Represent a scale of intensity. They can be modified with adverbs like <em>very, extremely, slightly,</em> or <em>a bit</em>.</li>
+                        <li><strong class="text-purple-400">Extreme (Non-gradable) Adjectives:</strong> Already contain the idea of "very" in their definition. They represent the absolute limit. They are modified with adverbs like <em>absolutely, completely,</em> or <em>totally</em>. (Do NOT use "very" with them).</li>
+                    </ul>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm bg-gray-900 p-4 rounded">
+                        <div>
+                            <h4 class="font-bold text-blue-400 border-b border-gray-700 pb-1 mb-2">Gradable Examples</h4>
+                            <p><strong>Affirmative:</strong> The weather is very <em>hot</em>.</p>
+                            <p><strong>Negative:</strong> The movie wasn't very <em>good</em>.</p>
+                            <p><strong>Interrogative:</strong> Is the exam very <em>difficult</em>?</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-purple-400 border-b border-gray-700 pb-1 mb-2">Extreme Examples</h4>
+                            <p><strong>Affirmative:</strong> The weather is absolutely <em>boiling</em>.</p>
+                            <p><strong>Negative:</strong> The movie wasn't completely <em>terrible</em>.</p>
+                            <p><strong>Interrogative:</strong> Was the view absolutely <em>amazing</em>?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="font-bold text-white mb-4">Instructions: Drag and drop the adjectives into the correct column.</p>
+
+                <!-- Drag and drop zones -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Word Bank -->
+                    <div class="bg-gray-800 border border-gray-600 rounded-lg p-4 flex flex-col h-[400px]">
+                        <h3 class="text-center font-bold text-gray-300 mb-3 border-b border-gray-600 pb-2">Word Bank</h3>
+                        <div id="word-bank" class="flex-grow flex flex-wrap gap-2 overflow-y-auto content-start p-2 rounded min-h-[100px] bg-gray-900/50">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                    
+                    <!-- Gradable Zone -->
+                    <div class="bg-blue-900/20 border-2 border-dashed border-blue-500/50 rounded-lg p-4 flex flex-col h-[400px]">
+                        <h3 class="text-center font-bold text-blue-400 mb-3 border-b border-blue-500/50 pb-2">Gradable Adjectives</h3>
+                        <p class="text-xs text-center text-gray-400 mb-2">Can use "very"</p>
+                        <div id="gradable-zone" class="flex-grow flex flex-wrap gap-2 overflow-y-auto content-start p-2 rounded min-h-[100px]" data-type="gradable"></div>
+                    </div>
+
+                    <!-- Extreme Zone -->
+                    <div class="bg-purple-900/20 border-2 border-dashed border-purple-500/50 rounded-lg p-4 flex flex-col h-[400px]">
+                        <h3 class="text-center font-bold text-purple-400 mb-3 border-b border-purple-500/50 pb-2">Extreme Adjectives</h3>
+                        <p class="text-xs text-center text-gray-400 mb-2">Can use "absolutely"</p>
+                        <div id="extreme-zone" class="flex-grow flex flex-wrap gap-2 overflow-y-auto content-start p-2 rounded min-h-[100px]" data-type="extreme"></div>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex gap-4 border-t border-gray-700 pt-6">
+                    <button id="check-act4" onclick="checkActivity4()" class="px-6 py-2 bg-accent hover:bg-emerald-600 rounded text-white font-bold transition-colors">Check Answers</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-5" class="activity-section hidden">
+            <div class="bg-darkcard rounded-xl p-6 sm:p-8 shadow-xl border border-gray-700">
+                <div class="flex justify-between items-center border-b border-gray-700 pb-4 mb-6">
+                    <h2 class="text-2xl font-bold text-primary">Activity 5: Scrambled Compound Sentences</h2>
+                    <span class="bg-blue-900/50 text-blue-300 px-3 py-1 rounded-full text-sm font-semibold border border-blue-700">Score: <span id="score-act5">0</span> / 12</span>
+                </div>
+                
+                <div class="mb-6 text-gray-300 bg-gray-800/50 p-4 rounded-lg border border-gray-700">
+                    <p class="font-bold text-white mb-2">Instructions:</p>
+                    <p>Drag and drop the word blocks to form correct compound sentences using extreme and gradable adjectives. Click the <i class="fas fa-volume-up text-blue-400 mx-1"></i> button to listen to the complete sentence if you need a hint.</p>
+                </div>
+
+                <div id="act5-container" class="space-y-6">
+                    <!-- Sentences populated by JS -->
+                </div>
+
+                <div class="mt-8 flex gap-4 border-t border-gray-700 pt-6">
+                    <button id="check-act5" onclick="checkActivity5()" class="px-6 py-2 bg-accent hover:bg-emerald-600 rounded text-white font-bold transition-colors">Check Answers</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-6" class="activity-section hidden">
+            <div class="bg-darkcard rounded-xl p-6 sm:p-8 shadow-xl border border-gray-700 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gray-800">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-purple-500 to-pink-500 w-0 transition-all duration-300"></div>
+                </div>
+                
+                <div class="flex justify-between items-center border-b border-gray-700 pb-4 mb-6 mt-4">
+                    <h2 class="text-2xl font-bold text-primary"><i class="fas fa-gamepad mr-2"></i>Game Show Quiz</h2>
+                    <div class="flex gap-4 items-center">
+                        <div class="flex items-center justify-center w-12 h-12 rounded-full border-4 border-gray-700 bg-gray-800 text-xl font-bold" id="quiz-timer">30</div>
+                        <span class="bg-blue-900/50 text-blue-300 px-3 py-2 rounded text-lg font-bold border border-blue-700">Score: <span id="score-act6">0</span> / 40</span>
+                    </div>
+                </div>
+
+                <div id="quiz-intro" class="text-center py-12">
+                    <i class="fas fa-trophy text-6xl text-yellow-400 mb-6 drop-shadow-[0_0_15px_rgba(250,204,21,0.5)]"></i>
+                    <h3 class="text-3xl font-bold text-white mb-4">Ultimate Review Challenge</h3>
+                    <p class="text-gray-300 mb-8 max-w-lg mx-auto">40 questions covering Future Continuous, Future Perfect, Emphatic Statements, and Adjectives. You have 30 seconds per question!</p>
+                    <button onclick="startQuiz()" class="px-10 py-4 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 rounded-full font-bold text-xl shadow-[0_0_20px_rgba(139,92,246,0.4)] transition-all transform hover:scale-105">
+                        START GAME
+                    </button>
+                </div>
+
+                <div id="quiz-play-area" class="hidden">
+                    <div class="text-center mb-8">
+                        <span class="text-sm text-gray-400 font-bold tracking-widest uppercase mb-2 block">Question <span id="quiz-q-num">1</span> of 40</span>
+                        <h3 id="quiz-question-text" class="text-2xl md:text-3xl font-bold text-white min-h-[80px] flex items-center justify-center">Loading Question...</h3>
+                    </div>
+
+                    <div id="quiz-options" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                        <!-- Options generated here -->
+                    </div>
+
+                    <div id="quiz-feedback" class="hidden text-center py-4 rounded-lg font-bold text-xl mb-4"></div>
+
+                    <div class="text-center">
+                        <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-8 py-3 bg-gray-700 hover:bg-gray-600 text-white rounded font-bold shadow-lg transition-colors">
+                            Next Question <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-7" class="activity-section hidden">
+            <div class="bg-darkcard rounded-xl p-6 sm:p-10 shadow-2xl border border-gray-700 text-center">
+                <i class="fas fa-clipboard-check text-6xl text-emerald-400 mb-4"></i>
+                <h2 class="text-4xl font-bold text-white mb-2">Worksheet Complete!</h2>
+                <p id="results-student-info" class="text-gray-300 mb-8 text-lg"></p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <!-- Overall Score Doughnut -->
+                    <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 flex flex-col items-center justify-center shadow-lg">
+                        <h3 class="text-xl font-bold text-gray-200 mb-4">Overall Score</h3>
+                        <div class="relative w-48 h-48">
+                            <canvas id="overallChart"></canvas>
+                            <div class="absolute inset-0 flex items-center justify-center flex-col">
+                                <span id="final-percent" class="text-3xl font-bold text-white">0%</span>
+                            </div>
+                        </div>
+                        <p id="final-grade-text" class="mt-4 font-bold text-lg"></p>
+                    </div>
+
+                    <!-- Breakdown Bar Chart -->
+                    <div class="md:col-span-2 bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg">
+                        <h3 class="text-xl font-bold text-gray-200 mb-4">Activity Breakdown</h3>
+                        <div class="w-full h-64">
+                            <canvas id="breakdownChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="bg-gray-900 rounded-xl p-6 text-left border border-gray-700 shadow-inner">
+                    <h3 class="text-2xl font-bold text-blue-400 mb-6 border-b border-gray-700 pb-3">Personalized Recommendations & Feedback</h3>
+                    <ul id="recommendations-list" class="space-y-4 text-gray-300">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+                
+                <div class="mt-10">
+                     <button onclick="window.print()" class="px-6 py-3 bg-gray-700 hover:bg-gray-600 rounded text-white font-bold transition-colors shadow-lg">
+                        <i class="fas fa-print mr-2"></i>Print / Save as PDF
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <div id="global-nav" class="flex justify-between items-center mt-8 hidden">
+            <button id="btn-back" onclick="navigate(-1)" class="px-6 py-3 bg-gray-700 hover:bg-gray-600 text-white rounded font-bold transition-colors shadow-lg flex items-center">
+                <i class="fas fa-chevron-left mr-2"></i> Back
+            </button>
+            <div class="flex-grow text-center">
+                <button id="btn-submit-early" onclick="showResults()" class="px-6 py-2 border border-accent text-accent hover:bg-accent/10 rounded font-bold transition-colors text-sm">
+                    Finish & View Results
+                </button>
+            </div>
+            <button id="btn-next" onclick="navigate(1)" class="px-6 py-3 bg-primary hover:bg-blue-600 text-white rounded font-bold transition-colors shadow-lg flex items-center">
+                Next <i class="fas fa-chevron-right ml-2"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <div id="custom-alert" class="fixed inset-0 bg-black/80 flex items-center justify-center z-[100] hidden backdrop-blur-sm">
+        <div class="bg-gray-800 p-8 rounded-xl max-w-sm w-full mx-4 border border-gray-600 text-center shadow-2xl transform transition-transform scale-95 opacity-0" id="alert-box">
+            <i class="fas fa-exclamation-circle text-4xl text-yellow-500 mb-4"></i>
+            <h3 class="text-xl font-bold text-white mb-2" id="alert-title">Notice</h3>
+            <p class="text-gray-300 mb-6" id="alert-message">Message here</p>
+            <button onclick="closeAlert()" class="w-full py-3 bg-primary hover:bg-blue-600 text-white rounded font-bold transition-colors">OK</button>
+        </div>
+    </div>
+
+    <script>
+        // --- State Variables ---
+        let currentSection = 0;
+        const totalSections = 7; // 0 (Intro), 1-6 (Activities), 7 (Results)
+        let studentName = "";
+        let studentDate = "";
+
+        const scores = {
+            act1: { current: 0, total: 12, checked: false },
+            act2: { current: 0, total: 12, checked: false },
+            act3: { current: 0, total: 12, checked: false },
+            act4: { current: 0, total: 28, checked: false },
+            act5: { current: 0, total: 12, checked: false },
+            act6: { current: 0, total: 40, checked: false }
+        };
+
+        // --- Data for Activities ---
+        
+        // Activity 4 Data
+        const adjsGradable = ["bad", "big", "cold", "exciting", "funny", "good", "happy", "hot", "interesting", "sad", "scared", "small"];
+        const adjsExtreme = ["amazing", "boiling", "delighted", "enormous", "fascinating", "freezing", "great", "hilarious", "huge", "minute", "miserable", "terrible", "terrified", "thrilling", "tiny", "wonderful"];
+        let sortablesAct4 = [];
+
+        // Activity 5 Data
+        const act5Sentences = [
+            "The weather was freezing , but we had a wonderful time .",
+            "The movie was hilarious , so we laughed a lot .",
+            "She was terrified of spiders , and the huge web scared her .",
+            "The soup was boiling hot , yet he ate it quickly .",
+            "I am delighted to meet you , and your house is enormous .",
+            "The test was terrible , but I got a good grade .",
+            "The tiny insect was fascinating , so I took a picture .",
+            "The sad news made everyone miserable , and they cried .",
+            "The thrilling ride was exciting , but it was also scary .",
+            "His minute mistake caused a huge problem , so he apologized .",
+            "The great performance was amazing , and the crowd cheered .",
+            "The bad weather was freezing , so we stayed indoors ."
+        ];
+        let sortablesAct5 = [];
+
+        // Activity 6 Data (40 Questions)
+        const quizBank = [
+            // Future Continuous (10)
+            { q: "At 8 PM tonight, I ___ dinner with my family.", opts: ["will be eating", "will have eaten", "will eat", "am eat"], ans: 0 },
+            { q: "This time next week, we ___ on the beach.", opts: ["will relax", "will be relaxing", "will have relaxed", "relaxing"], ans: 1 },
+            { q: "___ you ___ using the computer later?", opts: ["Will / be", "Are / be", "Will / have", "Do / be"], ans: 0 },
+            { q: "They ___ playing video games if they have homework.", opts: ["won't be", "won't have", "not will be", "aren't be"], ans: 0 },
+            { q: "What ___ he ___ at the conference tomorrow?", opts: ["will / present", "will / be presenting", "will / has presented", "does / presenting"], ans: 1 },
+            { q: "I ___ sleeping when you arrive, so call me.", opts: ["won't be", "will haven't", "don't be", "not will"], ans: 0 },
+            { q: "She ___ studying in the library all afternoon.", opts: ["will be", "will has", "will have been", "is will be"], ans: 0 },
+            { q: "We ___ commuting to the office anymore after the move.", opts: ["won't be", "will not have", "don't be", "haven't be"], ans: 0 },
+            { q: "Next year, he ___ majoring in computer science.", opts: ["will be", "will to be", "will have", "is be"], ans: 0 },
+            { q: "Will they ___ waiting for us at the station?", opts: ["be", "have", "been", "to be"], ans: 0 },
+            // Future Perfect (10)
+            { q: "By next month, I ___ my project.", opts: ["will have finished", "will be finishing", "will finished", "finish"], ans: 0 },
+            { q: "She ___ all her savings by the end of the year.", opts: ["will have spent", "will spend", "will be spending", "has spent"], ans: 0 },
+            { q: "___ he ___ his degree by 2028?", opts: ["Will / have earned", "Will / earned", "Does / have earn", "Will / be earning"], ans: 0 },
+            { q: "They won't ___ the bridge by December.", opts: ["have completed", "completed", "be complete", "has completed"], ans: 0 },
+            { q: "By the time you arrive, we ___ dinner.", opts: ["will have eaten", "will be eating", "have eat", "will ate"], ans: 0 },
+            { q: "I ___ a new job before the summer ends.", opts: ["will have found", "will find", "will be finding", "found"], ans: 0 },
+            { q: "Will she ___ adapted to the new city by then?", opts: ["have", "has", "be", "had"], ans: 0 },
+            { q: "We will not ___ all the topics before the exam.", opts: ["have mastered", "mastering", "has mastered", "mastered"], ans: 0 },
+            { q: "By tomorrow morning, the snow ___.", opts: ["will have stopped", "will be stopping", "stops", "will stopped"], ans: 0 },
+            { q: "He ___ 100 books by his 30th birthday.", opts: ["will have read", "will be reading", "will read", "read"], ans: 0 },
+            // Emphatic (10)
+            { q: "It was ___ cold that the lake froze.", opts: ["so", "such a", "such", "very"], ans: 0 },
+            { q: "They are ___ amazing musicians.", opts: ["such", "so", "such an", "very"], ans: 0 },
+            { q: "He is ___ tall man.", opts: ["such a", "so", "such", "a so"], ans: 0 },
+            { q: "The movie was ___ boring that I fell asleep.", opts: ["so", "such", "such a", "too"], ans: 0 },
+            { q: "We had ___ terrible weather during our trip.", opts: ["such", "so", "such a", "a such"], ans: 0 },
+            { q: "She spoke ___ quickly that I couldn't understand.", opts: ["so", "such", "such a", "very"], ans: 0 },
+            { q: "It is ___ interesting book.", opts: ["such an", "so", "such a", "such"], ans: 0 },
+            { q: "The kids are making ___ noise.", opts: ["such", "so", "such a", "a so"], ans: 0 },
+            { q: "Why are you walking ___ slowly?", opts: ["so", "such", "such a", "too"], ans: 0 },
+            { q: "That was ___ incredible performance!", opts: ["such an", "so", "such a", "such"], ans: 0 },
+            // Adjectives (10)
+            { q: "Which of the following is a GRADABLE adjective?", opts: ["good", "wonderful", "amazing", "fantastic"], ans: 0 },
+            { q: "Which of the following is an EXTREME adjective?", opts: ["boiling", "hot", "warm", "cold"], ans: 0 },
+            { q: "You can say 'very cold', but you CANNOT say 'very ___'.", opts: ["freezing", "sad", "big", "interesting"], ans: 0 },
+            { q: "Instead of 'very big', you can use the extreme adjective ___.", opts: ["enormous", "small", "tiny", "minute"], ans: 0 },
+            { q: "She was 'absolutely ___' (extremely happy).", opts: ["delighted", "sad", "good", "happy"], ans: 0 },
+            { q: "The extreme equivalent of 'bad' is ___.", opts: ["terrible", "good", "sad", "small"], ans: 0 },
+            { q: "Which modifier is correct? '___ hilarious'", opts: ["absolutely", "very", "a bit", "slightly"], ans: 0 },
+            { q: "Which modifier is correct? '___ interesting'", opts: ["very", "absolutely", "totally", "completely"], ans: 0 },
+            { q: "If something is 'minute', it is absolutely ___.", opts: ["tiny", "huge", "hot", "cold"], ans: 0 },
+            { q: "The movie wasn't just good; it was absolutely ___!", opts: ["wonderful", "bad", "okay", "interesting"], ans: 0 }
+        ];
+
+        // Quiz State
+        let currentQuizIndex = 0;
+        let quizTimer;
+        let timeLeft = 30;
+        let shuffledQuiz = [];
+
+        // --- Utility Functions ---
+        function showAlert(title, message) {
+            document.getElementById('alert-title').innerText = title;
+            document.getElementById('alert-message').innerText = message;
+            const alertModal = document.getElementById('custom-alert');
+            const alertBox = document.getElementById('alert-box');
+            alertModal.classList.remove('hidden');
+            setTimeout(() => {
+                alertBox.classList.remove('scale-95', 'opacity-0');
+                alertBox.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeAlert() {
+            const alertModal = document.getElementById('custom-alert');
+            const alertBox = document.getElementById('alert-box');
+            alertBox.classList.remove('scale-100', 'opacity-100');
+            alertBox.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => { alertModal.classList.add('hidden'); }, 300);
+        }
+
+        function shuffleArray(array) {
+            let curId = array.length;
+            while (0 !== curId) {
+                let randId = Math.floor(Math.random() * curId);
+                curId -= 1;
+                let tmp = array[curId];
+                array[curId] = array[randId];
+                array[randId] = tmp;
+            }
+            return array;
+        }
+
+        // --- Navigation Logic ---
+        function startWorksheet() {
+            studentName = document.getElementById('student-name').value.trim();
+            studentDate = document.getElementById('student-date').value;
+            
+            if (!studentName || !studentDate) {
+                showAlert("Missing Information", "Please enter your name and select a date before starting.");
+                return;
+            }
+
+            document.getElementById('student-info-display').innerHTML = `<i class="fas fa-user text-primary mr-1"></i> ${studentName} &nbsp;|&nbsp; <i class="fas fa-calendar text-primary mr-1"></i> ${studentDate}`;
+            document.getElementById('student-info-display').classList.remove('hidden');
+            document.getElementById('global-nav').classList.remove('hidden');
+            
+            initActivity4();
+            initActivity5();
+            
+            navigate(1);
+        }
+
+        function navigate(dir) {
+            document.getElementById(`section-${currentSection}`).classList.add('hidden');
+            currentSection += dir;
+            
+            // Bounds check
+            if (currentSection < 1) currentSection = 1;
+            if (currentSection > totalSections) currentSection = totalSections;
+
+            document.getElementById(`section-${currentSection}`).classList.remove('hidden');
+            document.getElementById(`section-${currentSection}`).classList.add('animate-fade-in');
+            
+            updateNavigationUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (currentSection === 7) {
+                generateResults();
+            }
+        }
+
+        function updateNavigationUI() {
+            const btnBack = document.getElementById('btn-back');
+            const btnNext = document.getElementById('btn-next');
+            const nav = document.getElementById('global-nav');
+            
+            // Progress Bar
+            const percent = ((currentSection - 1) / (totalSections - 1)) * 100;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+
+            if (currentSection === totalSections) {
+                nav.classList.add('hidden'); // Hide bottom nav on results page
+            } else {
+                nav.classList.remove('hidden');
+                btnBack.style.visibility = (currentSection === 1) ? 'hidden' : 'visible';
+                
+                if (currentSection === totalSections - 1) {
+                    btnNext.innerHTML = 'Finish <i class="fas fa-flag-checkered ml-2"></i>';
+                    btnNext.classList.replace('bg-primary', 'bg-accent');
+                    btnNext.classList.replace('hover:bg-blue-600', 'hover:bg-emerald-600');
+                } else {
+                    btnNext.innerHTML = 'Next <i class="fas fa-chevron-right ml-2"></i>';
+                    btnNext.classList.replace('bg-accent', 'bg-primary');
+                    btnNext.classList.replace('hover:bg-emerald-600', 'hover:bg-blue-600');
+                }
+            }
+        }
+
+        function showResults() {
+            // Check if all activities are checked, if not warn, but allow progression
+            let unchecked = [];
+            for (let i=1; i<=6; i++) {
+                if (!scores[`act${i}`].checked) unchecked.push(i);
+            }
+            
+            if (unchecked.length > 0) {
+                // Not using confirm(), creating a custom inline or assuming they want to proceed.
+                // Since prompt says: "Let user check results even if user has not completed all of the activities."
+                // I will just proceed.
+            }
+            
+            document.getElementById(`section-${currentSection}`).classList.add('hidden');
+            currentSection = 7;
+            document.getElementById(`section-7`).classList.remove('hidden');
+            document.getElementById(`section-7`).classList.add('animate-fade-in');
+            updateNavigationUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            generateResults();
+        }
+
+        // --- Activity Checking Logic ---
+        
+        function checkActivity1() {
+            if (scores.act1.checked) return;
+            const container = document.getElementById('act1-container');
+            const inputs = container.querySelectorAll('input');
+            let correctCount = 0;
+            
+            inputs.forEach(input => {
+                const userAns = input.value.trim().toLowerCase();
+                const correctAns = input.getAttribute('data-ans').toLowerCase();
+                
+                if (userAns === correctAns) {
+                    input.classList.add('input-correct');
+                    correctCount++;
+                } else {
+                    input.classList.add('input-incorrect');
+                    // Show correct answer in placeholder
+                    input.value = userAns;
+                    input.setAttribute('placeholder', correctAns);
+                }
+                input.disabled = true;
+            });
+            
+            scores.act1.current = correctCount;
+            scores.act1.checked = true;
+            document.getElementById('score-act1').innerText = correctCount;
+            document.getElementById('check-act1').disabled = true;
+            document.getElementById('check-act1').classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('check-act1').innerText = "Checked";
+        }
+
+        function checkActivity2() {
+            if (scores.act2.checked) return;
+            const container = document.getElementById('act2-container');
+            const inputs = container.querySelectorAll('input');
+            let correctCount = 0;
+            
+            inputs.forEach(input => {
+                let userAns = input.value.trim().toLowerCase();
+                // handle smart quotes
+                userAns = userAns.replace(/[']/g, "'"); 
+                const correctAnsStr = input.getAttribute('data-ans').toLowerCase();
+                const correctOptions = correctAnsStr.split('|'); // support multiple correct answers
+                
+                if (correctOptions.includes(userAns)) {
+                    input.classList.add('input-correct');
+                    correctCount++;
+                } else {
+                    input.classList.add('input-incorrect');
+                    input.setAttribute('placeholder', correctOptions[0]); // show first correct opt
+                }
+                input.disabled = true;
+            });
+            
+            scores.act2.current = correctCount;
+            scores.act2.checked = true;
+            document.getElementById('score-act2').innerText = correctCount;
+            document.getElementById('check-act2').disabled = true;
+            document.getElementById('check-act2').classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('check-act2').innerText = "Checked";
+        }
+
+        function checkActivity3() {
+            if (scores.act3.checked) return;
+            const container = document.getElementById('act3-container');
+            const inputs = container.querySelectorAll('input');
+            let correctCount = 0;
+            
+            inputs.forEach(input => {
+                const userAns = input.value.trim().toLowerCase();
+                const correctAns = input.getAttribute('data-ans').toLowerCase();
+                
+                if (userAns === correctAns) {
+                    input.classList.add('input-correct');
+                    correctCount++;
+                } else {
+                    input.classList.add('input-incorrect');
+                    input.setAttribute('placeholder', correctAns);
+                }
+                input.disabled = true;
+            });
+            
+            scores.act3.current = correctCount;
+            scores.act3.checked = true;
+            document.getElementById('score-act3').innerText = correctCount;
+            document.getElementById('check-act3').disabled = true;
+            document.getElementById('check-act3').classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('check-act3').innerText = "Checked";
+        }
+
+        function initActivity4() {
+            const allAdjs = [...adjsGradable, ...adjsExtreme];
+            shuffleArray(allAdjs);
+            
+            const bank = document.getElementById('word-bank');
+            allAdjs.forEach(word => {
+                const el = document.createElement('div');
+                el.className = 'drag-item bg-gray-700 hover:bg-gray-600 border border-gray-500 text-white px-3 py-1 rounded shadow cursor-move text-sm font-medium transition-colors';
+                el.textContent = word;
+                el.dataset.word = word;
+                bank.appendChild(el);
+            });
+
+            // Initialize Sortable
+            const options = {
+                group: 'shared',
+                animation: 150,
+                ghostClass: 'sortable-ghost'
+            };
+            
+            sortablesAct4.push(Sortable.create(document.getElementById('word-bank'), options));
+            sortablesAct4.push(Sortable.create(document.getElementById('gradable-zone'), options));
+            sortablesAct4.push(Sortable.create(document.getElementById('extreme-zone'), options));
+        }
+
+        function checkActivity4() {
+            if (scores.act4.checked) return;
+            let correctCount = 0;
+            
+            const gradableZone = document.getElementById('gradable-zone');
+            const extremeZone = document.getElementById('extreme-zone');
+            
+            // Check Gradable Zone
+            Array.from(gradableZone.children).forEach(el => {
+                const word = el.dataset.word;
+                if (adjsGradable.includes(word)) {
+                    el.classList.replace('bg-gray-700', 'bg-emerald-600');
+                    el.classList.replace('border-gray-500', 'border-emerald-400');
+                    correctCount++;
+                } else {
+                    el.classList.replace('bg-gray-700', 'bg-red-600');
+                    el.classList.replace('border-gray-500', 'border-red-400');
+                }
+            });
+
+            // Check Extreme Zone
+            Array.from(extremeZone.children).forEach(el => {
+                const word = el.dataset.word;
+                if (adjsExtreme.includes(word)) {
+                    el.classList.replace('bg-gray-700', 'bg-emerald-600');
+                    el.classList.replace('border-gray-500', 'border-emerald-400');
+                    correctCount++;
+                } else {
+                    el.classList.replace('bg-gray-700', 'bg-red-600');
+                    el.classList.replace('border-gray-500', 'border-red-400');
+                }
+            });
+            
+            // Mark items left in bank as wrong conceptually (they just get missed in scoring)
+            
+            // Disable dragging
+            sortablesAct4.forEach(s => s.option("disabled", true));
+
+            scores.act4.current = correctCount;
+            scores.act4.checked = true;
+            document.getElementById('score-act4').innerText = correctCount;
+            document.getElementById('check-act4').disabled = true;
+            document.getElementById('check-act4').classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('check-act4').innerText = "Checked";
+        }
+
+        function initActivity5() {
+            const container = document.getElementById('act5-container');
+            container.innerHTML = '';
+            
+            act5Sentences.forEach((sentence, index) => {
+                const words = sentence.split(' ');
+                const originalText = sentence.replace(/ \./g, '.').replace(/ ,/g, ',');
+                const shuffledWords = shuffleArray([...words]); // Clone and shuffle
+
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'flex flex-col md:flex-row gap-4 items-center bg-gray-800/50 p-4 rounded border border-gray-700';
+
+                // Audio Button
+                const audioBtn = document.createElement('button');
+                audioBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                audioBtn.className = 'w-10 h-10 rounded-full bg-blue-900/50 text-blue-400 hover:bg-blue-600 hover:text-white transition-colors flex items-center justify-center flex-shrink-0 border border-blue-500/50 shadow';
+                audioBtn.onclick = () => playAudio(originalText);
+
+                // Word Container
+                const wordsContainer = document.createElement('div');
+                wordsContainer.className = 'flex-grow flex flex-wrap gap-2 min-h-[40px] bg-gray-900/50 p-2 rounded-lg border border-gray-600 w-full';
+                wordsContainer.id = `sentence-zone-${index}`;
+                wordsContainer.dataset.original = words.join(' ');
+
+                shuffledWords.forEach(w => {
+                    const wordSpan = document.createElement('span');
+                    wordSpan.className = 'drag-item px-3 py-1 bg-gray-700 border border-gray-500 rounded shadow text-white font-medium';
+                    wordSpan.textContent = w;
+                    wordsContainer.appendChild(wordSpan);
+                });
+
+                // Status Icon
+                const statusIcon = document.createElement('div');
+                statusIcon.id = `status-act5-${index}`;
+                statusIcon.className = 'w-8 flex-shrink-0 text-center text-xl';
+
+                rowDiv.appendChild(audioBtn);
+                rowDiv.appendChild(wordsContainer);
+                rowDiv.appendChild(statusIcon);
+                container.appendChild(rowDiv);
+
+                sortablesAct5.push(Sortable.create(wordsContainer, {
+                    animation: 150,
+                    ghostClass: 'sortable-ghost'
+                }));
+            });
+        }
+
+        function playAudio(text) {
+            if ('speechSynthesis' in window) {
+                // Cancel previous speech if any
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                window.speechSynthesis.speak(utterance);
+            } else {
+                showAlert("Audio Unavailable", "Your browser does not support text-to-speech functionality.");
+            }
+        }
+
+        function checkActivity5() {
+            if (scores.act5.checked) return;
+            let correctCount = 0;
+            
+            act5Sentences.forEach((_, index) => {
+                const zone = document.getElementById(`sentence-zone-${index}`);
+                const currentOrder = Array.from(zone.children).map(el => el.textContent).join(' ');
+                const originalOrder = zone.dataset.original;
+                const status = document.getElementById(`status-act5-${index}`);
+
+                if (currentOrder === originalOrder) {
+                    correctCount++;
+                    status.innerHTML = '<i class="fas fa-check text-emerald-400"></i>';
+                    zone.classList.add('border-emerald-500', 'bg-emerald-900/20');
+                } else {
+                    status.innerHTML = '<i class="fas fa-times text-red-400"></i>';
+                    zone.classList.add('border-red-500', 'bg-red-900/20');
+                }
+            });
+
+            // Disable dragging
+            sortablesAct5.forEach(s => s.option("disabled", true));
+
+            scores.act5.current = correctCount;
+            scores.act5.checked = true;
+            document.getElementById('score-act5').innerText = correctCount;
+            document.getElementById('check-act5').disabled = true;
+            document.getElementById('check-act5').classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('check-act5').innerText = "Checked";
+        }
+
+        function startQuiz() {
+            if (scores.act6.checked) return; // Prevent restarting if checked via Early Finish
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-play-area').classList.remove('hidden');
+            
+            shuffledQuiz = shuffleArray([...quizBank]);
+            currentQuizIndex = 0;
+            scores.act6.current = 0; // reset
+            document.getElementById('score-act6').innerText = '0';
+            
+            loadQuizQuestion();
+        }
+
+        function loadQuizQuestion() {
+            if (currentQuizIndex >= shuffledQuiz.length) {
+                endQuiz();
+                return;
+            }
+
+            const qData = shuffledQuiz[currentQuizIndex];
+            document.getElementById('quiz-q-num').innerText = currentQuizIndex + 1;
+            document.getElementById('quiz-question-text').innerText = qData.q;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQuizIndex) / 40) * 100}%`;
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            
+            // Create options array with original index to track answer
+            let optionsObj = qData.opts.map((opt, i) => ({ text: opt, originalIndex: i }));
+            // Shuffle options slightly just to vary A,B,C,D
+            shuffleArray(optionsObj);
+
+            optionsObj.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'p-4 bg-gray-800 hover:bg-gray-700 border border-gray-600 rounded-lg text-lg font-semibold text-white transition-all transform hover:scale-[1.02] active:scale-95 shadow text-left flex items-center';
+                
+                // Add letter prefix A, B, C, D
+                const letter = String.fromCharCode(65 + i);
+                btn.innerHTML = `<span class="bg-gray-700 text-gray-300 w-8 h-8 rounded-full flex items-center justify-center mr-3 font-bold">${letter}</span> ${opt.text}`;
+                
+                btn.onclick = () => selectQuizAnswer(opt.originalIndex, qData.ans, btn, optionsContainer);
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            startTimer();
+        }
+
+        function startTimer() {
+            timeLeft = 30;
+            const timerEl = document.getElementById('quiz-timer');
+            timerEl.innerText = timeLeft;
+            timerEl.classList.remove('timer-warning', 'text-red-400');
+            timerEl.classList.add('text-white');
+
+            clearInterval(quizTimer);
+            quizTimer = setInterval(() => {
+                timeLeft--;
+                timerEl.innerText = timeLeft;
+                
+                if (timeLeft <= 5) {
+                    timerEl.classList.add('timer-warning', 'text-red-400');
+                    timerEl.classList.remove('text-white');
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(quizTimer);
+                    handleTimeOut();
+                }
+            }, 1000);
+        }
+
+        function handleTimeOut() {
+            const optionsContainer = document.getElementById('quiz-options');
+            Array.from(optionsContainer.children).forEach(btn => btn.disabled = true);
+            
+            showQuizFeedback(false, "Time's up!");
+        }
+
+        function selectQuizAnswer(selectedIndex, correctIndex, selectedBtn, container) {
+            clearInterval(quizTimer);
+            
+            // Disable all buttons
+            Array.from(container.children).forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-gray-700', 'hover:scale-[1.02]', 'active:scale-95');
+                btn.classList.add('opacity-80');
+            });
+
+            const isCorrect = (selectedIndex === correctIndex);
+            
+            if (isCorrect) {
+                selectedBtn.classList.replace('bg-gray-800', 'bg-emerald-600');
+                selectedBtn.classList.replace('border-gray-600', 'border-emerald-500');
+                scores.act6.current++;
+                document.getElementById('score-act6').innerText = scores.act6.current;
+                showQuizFeedback(true, "Correct! +1 Point");
+            } else {
+                selectedBtn.classList.replace('bg-gray-800', 'bg-red-600');
+                selectedBtn.classList.replace('border-gray-600', 'border-red-500');
+                showQuizFeedback(false, "Incorrect.");
+            }
+        }
+
+        function showQuizFeedback(isCorrect, text) {
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.innerText = text;
+            feedback.className = `text-center py-4 rounded-lg font-bold text-xl mb-4 ${isCorrect ? 'bg-emerald-900/30 text-emerald-400 border border-emerald-500/50' : 'bg-red-900/30 text-red-400 border border-red-500/50'}`;
+            
+            document.getElementById('quiz-next-btn').classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            currentQuizIndex++;
+            loadQuizQuestion();
+        }
+
+        function endQuiz() {
+            clearInterval(quizTimer);
+            scores.act6.checked = true;
+            document.getElementById('quiz-play-area').innerHTML = `
+                <div class="text-center py-12">
+                    <i class="fas fa-flag-checkered text-6xl text-emerald-400 mb-6"></i>
+                    <h3 class="text-3xl font-bold text-white mb-2">Quiz Complete!</h3>
+                    <p class="text-xl text-gray-300">You scored ${scores.act6.current} out of 40.</p>
+                </div>
+            `;
+            document.getElementById('quiz-progress-bar').style.width = '100%';
+        }
+
+        function generateResults() {
+            // Force check any unchecked activities to lock them in
+            if (!scores.act1.checked) checkActivity1();
+            if (!scores.act2.checked) checkActivity2();
+            if (!scores.act3.checked) checkActivity3();
+            if (!scores.act4.checked) checkActivity4();
+            if (!scores.act5.checked) checkActivity5();
+            if (!scores.act6.checked) scores.act6.checked = true; // Just lock quiz score where it is
+
+            document.getElementById('results-student-info').innerHTML = `Student: <strong class="text-white">${studentName}</strong> | Date: <strong class="text-white">${studentDate}</strong>`;
+
+            let totalEarned = 0;
+            let totalPossible = 0;
+            
+            const activityPercents = [];
+            
+            for (let i = 1; i <= 6; i++) {
+                const s = scores[`act${i}`];
+                totalEarned += s.current;
+                totalPossible += s.total;
+                activityPercents.push((s.current / s.total) * 100);
+            }
+
+            const overallPercent = Math.round((totalEarned / totalPossible) * 100);
+            document.getElementById('final-percent').innerText = `${overallPercent}%`;
+
+            const gradeText = document.getElementById('final-grade-text');
+            if (overallPercent >= 90) { gradeText.innerHTML = '<span class="text-emerald-400">Excellent Work! Outstanding mastery of the concepts.</span>'; }
+            else if (overallPercent >= 70) { gradeText.innerHTML = '<span class="text-blue-400">Good Job! You have a solid understanding, but room for review.</span>'; }
+            else if (overallPercent >= 50) { gradeText.innerHTML = '<span class="text-yellow-400">Fair. You should review the lesson materials and practice more.</span>'; }
+            else { gradeText.innerHTML = '<span class="text-red-400">Needs Improvement. Please consult Mr. Rocha for extra help.</span>'; }
+
+            generateCharts(activityPercents, overallPercent, totalEarned, totalPossible);
+            generateRecommendations(activityPercents);
+        }
+
+        let oChart, bChart; // Global chart instances to destroy before re-render if needed
+
+        function generateCharts(percents, overall, earned, possible) {
+            Chart.defaults.color = '#cbd5e1';
+            Chart.defaults.font.family = 'Inter';
+
+            // Doughnut
+            const ctxOverall = document.getElementById('overallChart').getContext('2d');
+            if(oChart) oChart.destroy();
+            oChart = new Chart(ctxOverall, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Correct', 'Incorrect'],
+                    datasets: [{
+                        data: [earned, possible - earned],
+                        backgroundColor: ['#10b981', '#ef4444'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: { cutout: '75%', plugins: { legend: { display: false } } }
+            });
+
+            // Bar Chart
+            const ctxBreakdown = document.getElementById('breakdownChart').getContext('2d');
+            if(bChart) bChart.destroy();
+            bChart = new Chart(ctxBreakdown, {
+                type: 'bar',
+                data: {
+                    labels: ['Act 1 (Fut Cont)', 'Act 2 (Fut Perf)', 'Act 3 (So/Such)', 'Act 4 (Adj Sort)', 'Act 5 (Sentences)', 'Act 6 (Quiz)'],
+                    datasets: [{
+                        label: 'Score (%)',
+                        data: percents,
+                        backgroundColor: [
+                            'rgba(59, 130, 246, 0.8)', // blue
+                            'rgba(139, 92, 246, 0.8)', // purple
+                            'rgba(236, 72, 153, 0.8)', // pink
+                            'rgba(245, 158, 11, 0.8)', // amber
+                            'rgba(16, 185, 129, 0.8)', // emerald
+                            'rgba(14, 165, 233, 0.8)'  // sky
+                        ],
+                        borderColor: [
+                            '#3b82f6', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981', '#0ea5e9'
+                        ],
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true, max: 100, ticks: { callback: function(value) { return value + '%' } } },
+                        x: { grid: { color: 'rgba(255,255,255,0.1)' } }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function generateRecommendations(percents) {
+            const list = document.getElementById('recommendations-list');
+            list.innerHTML = '';
+            
+            const recs = [];
+            
+            // Logic based recommendations
+            if (percents[0] < 80) recs.push('<i class="fas fa-caret-right text-accent mr-2"></i><strong>Review Future Continuous:</strong> Focus on the structure "will be + verb(ing)". Remember it describes an action in progress at a specific time in the future.');
+            else recs.push('<i class="fas fa-check-circle text-accent mr-2"></i><strong>Great job on Future Continuous!</strong> You know how to express ongoing future actions perfectly.');
+
+            if (percents[1] < 80) recs.push('<i class="fas fa-caret-right text-accent mr-2"></i><strong>Practice Future Perfect:</strong> Review the form "will have + past participle". Use this for actions that will be completed before a certain time in the future.');
+            else recs.push('<i class="fas fa-check-circle text-accent mr-2"></i><strong>Excellent Future Perfect skills!</strong> You can clearly state what will be finished by a future deadline.');
+
+            if (percents[2] < 80) recs.push('<i class="fas fa-caret-right text-accent mr-2"></i><strong>Study Emphatic Statements:</strong> Remember: use "so" before an adjective/adverb, and "such (a/an)" before an adjective + noun combination.');
+            else recs.push('<i class="fas fa-check-circle text-accent mr-2"></i><strong>Solid Emphatic Statements!</strong> You accurately differentiate between using "so" and "such".');
+
+            if (percents[3] < 80 || percents[4] < 80) {
+                recs.push('<i class="fas fa-caret-right text-accent mr-2"></i><strong>Adjective Degrees:</strong> Memorize which adjectives are extreme (e.g., boiling, freezing, miserable). Remember they cannot take "very".');
+                recs.push('<i class="fas fa-caret-right text-accent mr-2"></i><strong>Adjective Modifiers:</strong> Practice combining gradable adjectives with "very/really" and extreme adjectives with "absolutely/completely".');
+            } else {
+                recs.push('<i class="fas fa-check-circle text-accent mr-2"></i><strong>Master of Adjectives!</strong> You clearly distinguish between gradable and extreme vocabulary.');
+                recs.push('<i class="fas fa-check-circle text-accent mr-2"></i><strong>Sentence Structure:</strong> Your ability to form compound sentences with advanced adjectives is very strong.');
+            }
+
+            if (percents[5] < 70) recs.push('<i class="fas fa-caret-right text-accent mr-2"></i><strong>Timed Pressure:</strong> The quiz showed some hesitation. Try practicing exercises with a timer at home to improve recall speed.');
+            else recs.push('<i class="fas fa-check-circle text-accent mr-2"></i><strong>Quick Thinker:</strong> You performed very well under the time pressure of the Game Show Quiz!');
+
+            // Pad with general advice if needed to hit exactly 8
+            const generalAdvice = [
+                '<i class="fas fa-lightbulb text-yellow-400 mr-2"></i><strong>General Tip:</strong> Read English articles daily to see future tenses used in real contexts.',
+                '<i class="fas fa-lightbulb text-yellow-400 mr-2"></i><strong>General Tip:</strong> Try writing a short paragraph about your plans for next year using Future Continuous and Future Perfect.',
+                '<i class="fas fa-lightbulb text-yellow-400 mr-2"></i><strong>General Tip:</strong> Practice speaking extreme adjectives with high intonation to sound more natural.',
+                '<i class="fas fa-lightbulb text-yellow-400 mr-2"></i><strong>General Tip:</strong> Keep an English journal to practice writing compound sentences daily.'
+            ];
+
+            let gIndex = 0;
+            while (recs.length < 8 && gIndex < generalAdvice.length) {
+                recs.push(generalAdvice[gIndex]);
+                gIndex++;
+            }
+
+            // Slice to exactly 8 just in case
+            recs.slice(0, 8).forEach(r => {
+                const li = document.createElement('li');
+                li.className = "p-3 bg-gray-800 rounded-lg shadow-sm border border-gray-700";
+                li.innerHTML = r;
+                list.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>
